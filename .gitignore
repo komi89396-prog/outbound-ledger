@@ -1,0 +1,7 @@
+dist/
+db/*.sqlite
+db/*.sqlite-journal
+__pycache__/
+*.pyc
+.DS_Store
+OPERATIONS_CN.md

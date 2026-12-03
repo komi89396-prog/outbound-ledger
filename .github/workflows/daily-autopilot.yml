@@ -1,0 +1,66 @@
+name: Daily Affiliate SEO/GEO Autopilot & Pages Deploy
+
+on:
+  push:
+    branches: ["main"]
+  schedule:
+    # 每天北京时间 10:15 (UTC 02:15) 自动放出 2 篇高意图算账页并推送收录
+    - cron: "15 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-autopilot"
+  cancel-in-progress: false
+
+jobs:
+  build-and-drip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Autopilot (Daily Drip on Schedule, Rebuild on Push)
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python3 scripts/autopilot_daemon.py --daily --batch 2
+          else
+            python3 scripts/autopilot_daemon.py --rebuild
+          fi
+
+      - name: Commit Queue & Price Snapshot Progress (if scheduled drip)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add config/keywords_queue.json config/price_snapshots.json reports/latest_status.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(autopilot): daily TCO audit drip & vendor price check [skip ci]"
+            git push
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Static Site Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "./dist"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Ping IndexNow After Live Deployment
+        run: |
+          sleep 5
+          python3 scripts/indexnow_pinger.py

@@ -1,0 +1,425 @@
+{
+  "site_meta": {
+    "brand_name": "OutboundLedger",
+    "tagline": "Independent B2B Outbound & SEO Software Cost Verification Lab",
+    "base_url": "https://komi89396-prog.github.io/outbound-ledger",
+    "indexnow_key": "8f4b2c91e7d34a60b5c819203f7e6a14",
+    "disclosure": "Editorial Disclosure: OutboundLedger is reader-supported. When you click links marked with /go/ and purchase a subscription, we may earn a referral commission at zero additional cost to you. All pricing formulas use publicly verified vendor rate cards."
+  },
+  "tools": {
+    "instantly": {
+      "slug": "instantly",
+      "name": "Instantly.ai",
+      "category": "Cold Email Infrastructure",
+      "official_url": "https://instantly.ai/",
+      "pricing_url": "https://instantly.ai/pricing",
+      "affiliate_url": "https://instantly.ai/?via=YOUR_ID_HERE",
+      "affiliate_status": "placeholder_direct",
+      "affiliate_network": "PartnerStack / FirstPromoter",
+      "affiliate_signup_url": "https://instantly.ai/affiliates",
+      "commission_model": "30% recurring commission",
+      "cookie_days": 90,
+      "billing_model": "flat_workspace_volume",
+      "free_trial": "14-day trial",
+      "unlimited_mailboxes": true,
+      "builtin_warmup": true,
+      "seat_cost_monthly": 0,
+      "seat_cost_annual": 0,
+      "summary": "Workspace-flat cold email sender with unlimited mailbox rotation and warmup included on every outreach tier.",
+      "best_for": " Multi-inbox outbound teams that want predictable workspace billing regardless of sales rep headcount.",
+      "watch_out_for": "Lead database (B2B Lead Finder) and CRM modules are billed as separate subscriptions ($47–$197/mo extra).",
+      "tiers": [
+        {
+          "name": "Growth",
+          "monthly_usd": 47.0,
+          "annual_monthly_usd": 37.6,
+          "max_emails": 5000,
+          "max_contacts": 1000,
+          "included_seats": 999,
+          "notes": "Unlimited email accounts & warmup; 1,000 uploaded active contacts cap."
+        },
+        {
+          "name": "Hypergrowth",
+          "monthly_usd": 97.0,
+          "annual_monthly_usd": 77.6,
+          "max_emails": 100000,
+          "max_contacts": 25000,
+          "included_seats": 999,
+          "notes": "Unlimited email accounts, A/Z testing, unified Unibox; 25,000 active contacts."
+        },
+        {
+          "name": "Light Speed",
+          "monthly_usd": 358.0,
+          "annual_monthly_usd": 286.3,
+          "max_emails": 500000,
+          "max_contacts": 100000,
+          "included_seats": 999,
+          "notes": "SISR dedicated server IP rotation for agencies sending up to 500k emails/mo."
+        }
+      ]
+    },
+    "smartlead": {
+      "slug": "smartlead",
+      "name": "Smartlead.ai",
+      "category": "Cold Email & Agency Automation",
+      "official_url": "https://www.smartlead.ai/",
+      "pricing_url": "https://www.smartlead.ai/pricing",
+      "affiliate_url": "https://www.smartlead.ai/?via=YOUR_ID_HERE",
+      "affiliate_status": "placeholder_direct",
+      "affiliate_network": "FirstPromoter",
+      "affiliate_signup_url": "https://www.smartlead.ai/affiliate-program",
+      "commission_model": "15%–30% recurring commission",
+      "cookie_days": 60,
+      "billing_model": "flat_workspace_volume",
+      "free_trial": "14-day trial",
+      "unlimited_mailboxes": true,
+      "builtin_warmup": true,
+      "seat_cost_monthly": 0,
+      "seat_cost_annual": 0,
+      "summary": "API-heavy cold email platform built for high-volume senders and white-label lead generation agencies.",
+      "best_out_note": "Strong webhook/API architecture and higher contact storage limits per dollar at mid-to-high tiers.",
+      "best_for": "Lead-gen agencies and technical rev-ops teams running multi-client webhooks and high contact storage.",
+      "watch_out_for": "White-label client sub-accounts cost $29/mo per active client on top of base plans.",
+      "tiers": [
+        {
+          "name": "Base",
+          "monthly_usd": 39.0,
+          "annual_monthly_usd": 32.0,
+          "max_emails": 6000,
+          "max_contacts": 2000,
+          "included_seats": 999,
+          "notes": "Unlimited mailboxes & warmup; 2,000 active leads and 6,000 monthly emails."
+        },
+        {
+          "name": "Pro",
+          "monthly_usd": 94.0,
+          "annual_monthly_usd": 78.0,
+          "max_emails": 90000,
+          "max_contacts": 30000,
+          "included_seats": 999,
+          "notes": "Full API & webhook access, ChatGPT4 integration, 30,000 active leads."
+        },
+        {
+          "name": "Unlimited Smart",
+          "monthly_usd": 174.0,
+          "annual_monthly_usd": 144.0,
+          "max_emails": 150000,
+          "max_contacts": 999999,
+          "included_seats": 999,
+          "notes": "Unlimited active contact storage, 150,000 monthly emails, custom CRM sync."
+        },
+        {
+          "name": "Unlimited Prime",
+          "monthly_usd": 379.0,
+          "annual_monthly_usd": 315.0,
+          "max_emails": 500000,
+          "max_contacts": 999999,
+          "included_seats": 999,
+          "notes": "500,000 monthly emails, unlimited contact storage, dedicated agency scaling."
+        }
+      ]
+    },
+    "lemlist": {
+      "slug": "lemlist",
+      "name": "Lemlist",
+      "category": "Multichannel Sales Engagement",
+      "official_url": "https://www.lemlist.com/",
+      "pricing_url": "https://www.lemlist.com/pricing",
+      "affiliate_url": "https://www.lemlist.com/?via=YOUR_ID_HERE",
+      "affiliate_status": "placeholder_direct",
+      "affiliate_network": "PartnerStack",
+      "affiliate_signup_url": "https://www.lemlist.com/affiliates",
+      "commission_model": "25% recurring for 12 months",
+      "cookie_days": 90,
+      "billing_model": "per_seat_multichannel",
+      "free_trial": "14-day trial",
+      "unlimited_mailboxes": false,
+      "builtin_warmup": true,
+      "seat_cost_monthly": 109.0,
+      "seat_cost_annual": 87.0,
+      "summary": "Multichannel outbound suite combining personalized cold email, automated LinkedIn steps, and cold calling.",
+      "best_for": "Account-based sales reps running coordinated Email + LinkedIn voice/profile touchpoints.",
+      "watch_out_for": "Multichannel tier bills per user seat ($87–$109/seat/mo), multiplying costs rapidly as team size grows.",
+      "tiers": [
+        {
+          "name": "Email Pro",
+          "monthly_usd": 69.0,
+          "annual_monthly_usd": 55.0,
+          "max_emails": 50000,
+          "max_contacts": 25000,
+          "included_seats": 1,
+          "extra_seat_monthly": 69.0,
+          "extra_seat_annual": 55.0,
+          "notes": "3 sending emails per user, lemwarm included, personalized image variables."
+        },
+        {
+          "name": "Multichannel Expert",
+          "monthly_usd": 109.0,
+          "annual_monthly_usd": 87.0,
+          "max_emails": 100000,
+          "max_contacts": 50000,
+          "included_seats": 1,
+          "extra_seat_monthly": 109.0,
+          "extra_seat_annual": 87.0,
+          "notes": "5 sending emails per user, LinkedIn profile visits/invites/messages, cold calling."
+        }
+      ]
+    },
+    "apollo": {
+      "slug": "apollo",
+      "name": "Apollo.io",
+      "category": "B2B Lead Database & Sales Intelligence",
+      "official_url": "https://www.apollo.io/",
+      "pricing_url": "https://www.apollo.io/pricing",
+      "affiliate_url": "https://www.apollo.io/?via=YOUR_ID_HERE",
+      "affiliate_status": "placeholder_direct",
+      "affiliate_network": "PartnerStack",
+      "affiliate_signup_url": "https://www.apollo.io/partners/affiliates",
+      "commission_model": "20%–25% recurring for 12 months",
+      "cookie_days": 90,
+      "billing_model": "per_seat",
+      "free_trial": "Free tier (75 email credits/mo)",
+      "unlimited_mailboxes": false,
+      "builtin_warmup": false,
+      "seat_cost_monthly": 65.0,
+      "seat_cost_annual": 49.0,
+      "summary": "275M+ contact B2B database paired with per-seat sequencing, intent filters, and dialer tools.",
+      "best_for": "Sourcing verified B2B decision-maker emails and job-change signals before exporting to dedicated senders.",
+      "watch_out_for": "Per-seat billing + 8 credits per mobile number lookup; native email warmup was discontinued/restricted.",
+      "tiers": [
+        {
+          "name": "Basic",
+          "monthly_usd": 65.0,
+          "annual_monthly_usd": 49.0,
+          "max_emails": 15000,
+          "max_contacts": 10000,
+          "included_seats": 1,
+          "extra_seat_monthly": 65.0,
+          "extra_seat_annual": 49.0,
+          "notes": "Per-user seat pricing; advanced filters, CRM sync, export credits."
+        },
+        {
+          "name": "Professional",
+          "monthly_usd": 99.0,
+          "annual_monthly_usd": 79.0,
+          "max_emails": 50000,
+          "max_contacts": 30000,
+          "included_seats": 1,
+          "extra_seat_monthly": 99.0,
+          "extra_seat_annual": 79.0,
+          "notes": "Uncapped sequences, A/B testing, US dialer minutes, AI writing."
+        },
+        {
+          "name": "Organization",
+          "monthly_usd": 447.0,
+          "annual_monthly_usd": 357.0,
+          "max_emails": 150000,
+          "max_contacts": 100000,
+          "included_seats": 3,
+          "extra_seat_monthly": 149.0,
+          "extra_seat_annual": 119.0,
+          "notes": "3-seat minimum ($119/seat/mo billed annually); international dialer & SSO."
+        }
+      ]
+    },
+    "woodpecker": {
+      "slug": "woodpecker",
+      "name": "Woodpecker.co",
+      "category": "Deliverability-Focused Cold Email",
+      "official_url": "https://woodpecker.co/",
+      "pricing_url": "https://woodpecker.co/pricing/",
+      "affiliate_url": "https://woodpecker.co/?via=YOUR_ID_HERE",
+      "affiliate_status": "placeholder_direct",
+      "affiliate_network": "Woodpecker Affiliate Program",
+      "affiliate_signup_url": "https://woodpecker.co/affiliate-program/",
+      "commission_model": "20% recurring commission",
+      "cookie_days": 60,
+      "billing_model": "contacted_prospects_tier",
+      "free_trial": "7-day free trial",
+      "unlimited_mailboxes": true,
+      "builtin_warmup": true,
+      "seat_cost_monthly": 0,
+      "seat_cost_annual": 0,
+      "summary": "European GDPR-ready cold email platform with free real-time Bouncer email verification built into send queues.",
+      "best_for": "Low-to-medium volume B2B teams prioritizing strict bounce protection and human-like sending jitter.",
+      "watch_out_for": "Pricing scales quickly once monthly contacted prospects exceed 10,000; LinkedIn add-on costs $29/account.",
+      "tiers": [
+        {
+          "name": "Cold Email Starter",
+          "monthly_usd": 39.0,
+          "annual_monthly_usd": 26.0,
+          "max_emails": 6000,
+          "max_contacts": 2000,
+          "included_seats": 999,
+          "notes": "Up to 500–2,000 contacted prospects/mo, free catch-all verification, 2 warmups."
+        },
+        {
+          "name": "Cold Email Growth",
+          "monthly_usd": 84.0,
+          "annual_monthly_usd": 62.0,
+          "max_emails": 40000,
+          "max_contacts": 10000,
+          "included_seats": 999,
+          "notes": "Up to 10,000 contacted prospects/mo, unlimited team members, condition-based sequences."
+        },
+        {
+          "name": "Cold Email Scale",
+          "monthly_usd": 188.0,
+          "annual_monthly_usd": 135.0,
+          "max_emails": 120000,
+          "max_contacts": 30000,
+          "included_seats": 999,
+          "notes": "High-volume prospect tiers with dedicated deliverability monitoring."
+        }
+      ]
+    },
+    "hunter": {
+      "slug": "hunter",
+      "name": "Hunter.io",
+      "category": "Domain Email Finder & Verifier",
+      "official_url": "https://hunter.io/",
+      "pricing_url": "https://hunter.io/pricing",
+      "affiliate_url": "https://hunter.io/?via=YOUR_ID_HERE",
+      "affiliate_status": "placeholder_direct",
+      "affiliate_network": "FirstPromoter / Direct",
+      "affiliate_signup_url": "https://hunter.io/affiliate-program",
+      "commission_model": "30% recurring for 12 months",
+      "cookie_days": 45,
+      "billing_model": "credit_tiers_unlimited_seats",
+      "free_trial": "Free plan (50 credits/mo)",
+      "unlimited_mailboxes": false,
+      "builtin_warmup": false,
+      "seat_cost_monthly": 0,
+      "seat_cost_annual": 0,
+      "summary": "Clean domain search and SMTP email verification engine with unlimited team seats across all paid tiers.",
+      "best_for": "Finding corporate email patterns by domain and verifying B2B lists without paying per-seat licenses.",
+      "watch_out_for": "Basic outreach campaigns lack built-in inbox warmup and caps connected Gmail/Outlook accounts at 3–20.",
+      "tiers": [
+        {
+          "name": "Starter",
+          "monthly_usd": 49.0,
+          "annual_monthly_usd": 34.0,
+          "max_emails": 7500,
+          "max_contacts": 2000,
+          "included_seats": 999,
+          "notes": "2,000 monthly credits, 3 connected email accounts, unlimited team members."
+        },
+        {
+          "name": "Growth",
+          "monthly_usd": 149.0,
+          "annual_monthly_usd": 104.0,
+          "max_emails": 25000,
+          "max_contacts": 10000,
+          "included_seats": 999,
+          "notes": "10,000 monthly credits, 10 connected email accounts, unlimited team members."
+        },
+        {
+          "name": "Scale",
+          "monthly_usd": 299.0,
+          "annual_monthly_usd": 209.0,
+          "max_emails": 75000,
+          "max_contacts": 25000,
+          "included_seats": 999,
+          "notes": "25,000 monthly credits, 20 connected email accounts, bulk domain search."
+        }
+      ]
+    },
+    "se-ranking": {
+      "slug": "se-ranking",
+      "name": "SE Ranking",
+      "category": "All-in-One SEO & AI Search Tracker",
+      "official_url": "https://seranking.com/",
+      "pricing_url": "https://seranking.com/subscription.html",
+      "affiliate_url": "https://seranking.com/?ga=YOUR_ID_HERE",
+      "affiliate_status": "placeholder_direct",
+      "affiliate_network": "SE Ranking Affiliate Program",
+      "affiliate_signup_url": "https://seranking.com/affiliate.html",
+      "commission_model": "30% lifetime recurring commission",
+      "cookie_days": 120,
+      "billing_model": "seo_seat_and_projects",
+      "free_trial": "14-day free trial",
+      "unlimited_mailboxes": false,
+      "builtin_warmup": false,
+      "seat_cost_monthly": 20.0,
+      "seat_cost_annual": 20.0,
+      "summary": "Full-stack rank tracker, backlink auditor, and AI Overview visibility monitor at roughly 50% lower TCO than Semrush.",
+      "best_for": "In-house B2B SEO teams and boutique agencies tracking Google + AI Overviews without $500/mo legacy fees.",
+      "watch_out_for": "Core tier includes 1 manager seat ($20/mo per extra seat); historical SERP archive requires Growth tier.",
+      "tiers": [
+        {
+          "name": "Core",
+          "monthly_usd": 129.0,
+          "annual_monthly_usd": 103.2,
+          "max_emails": 25000,
+          "max_contacts": 2000,
+          "included_seats": 1,
+          "extra_seat_monthly": 20.0,
+          "extra_seat_annual": 20.0,
+          "notes": "1 manager seat, 10 projects, 2,000 daily tracked keywords, 100 AI tracker prompts."
+        },
+        {
+          "name": "Growth",
+          "monthly_usd": 279.0,
+          "annual_monthly_usd": 223.2,
+          "max_emails": 200000,
+          "max_contacts": 5000,
+          "included_seats": 3,
+          "extra_seat_monthly": 20.0,
+          "extra_seat_annual": 20.0,
+          "notes": "3 manager seats, 30 projects, 5,000 daily keywords, historical SERP & Looker Studio."
+        }
+      ]
+    },
+    "activecampaign": {
+      "slug": "activecampaign",
+      "name": "ActiveCampaign",
+      "category": "Opt-in Marketing Automation & CRM",
+      "official_url": "https://www.activecampaign.com/",
+      "pricing_url": "https://www.activecampaign.com/pricing",
+      "affiliate_url": "https://www.activecampaign.com/?_r=YOUR_ID_HERE",
+      "affiliate_status": "placeholder_direct",
+      "affiliate_network": "ActiveCampaign Affiliate Program",
+      "affiliate_signup_url": "https://www.activecampaign.com/partner/affiliate",
+      "commission_model": "20%–30% lifetime recurring commission",
+      "cookie_days": 90,
+      "billing_model": "contact_list_tier",
+      "free_trial": "14-day free trial",
+      "unlimited_mailboxes": false,
+      "builtin_warmup": false,
+      "seat_cost_monthly": 0,
+      "seat_cost_annual": 0,
+      "summary": "Conditional marketing automation and deal-stage CRM engineered for opt-in inbound leads (strictly prohibits cold lists).",
+      "best_for": "Nurturing warm B2B inquiry leads, webinar registrants, and e-commerce repeat buyers.",
+      "watch_out_for": "Strictly bans cold scraped lists; pricing climbs steeply once opted-in active contacts pass 10,000–25,000.",
+      "tiers": [
+        {
+          "name": "Starter (1k contacts)",
+          "monthly_usd": 19.0,
+          "annual_monthly_usd": 15.0,
+          "max_emails": 10000,
+          "max_contacts": 1000,
+          "included_seats": 1,
+          "notes": "1,000 active opt-in contacts, 1 user, multi-step automation (up to 5 actions)."
+        },
+        {
+          "name": "Plus (5k contacts)",
+          "monthly_usd": 119.0,
+          "annual_monthly_usd": 95.0,
+          "max_emails": 50000,
+          "max_contacts": 5000,
+          "included_seats": 1,
+          "notes": "5,000 contacts estimate, unlimited automation branches, landing pages, lead scoring."
+        },
+        {
+          "name": "Pro (25k contacts)",
+          "monthly_usd": 389.0,
+          "annual_monthly_usd": 339.0,
+          "max_emails": 250000,
+          "max_contacts": 25000,
+          "included_seats": 3,
+          "notes": "25,000 contacts estimate, 3 seats, predictive sending, split automations."
+        }
+      ]
+    }
+  }
+}

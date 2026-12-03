@@ -1,0 +1,151 @@
+{
+  "updated_at_utc": "2026-12-03T13:02:04Z",
+  "updated_date": "2026-12-03",
+  "tools": {
+    "instantly": {
+      "pricing_url": "https://instantly.ai/pricing",
+      "checked_at_utc": "2026-12-03T13:02:04Z",
+      "http_status": 200,
+      "check_state": "live_http_200",
+      "content_sha256": "74a470f71ea249be",
+      "detected_prices": [
+        "$1.2",
+        "$107",
+        "$175",
+        "$177.3",
+        "$194",
+        "$197",
+        "$286.3",
+        "$358",
+        "$37.6",
+        "$47",
+        "$500",
+        "$555",
+        "$85",
+        "$85.58",
+        "$87.3",
+        "$94",
+        "$97"
+      ]
+    },
+    "smartlead": {
+      "pricing_url": "https://www.smartlead.ai/pricing",
+      "checked_at_utc": "2026-12-03T13:02:04Z",
+      "http_status": 200,
+      "check_state": "live_http_200",
+      "content_sha256": "eb52cf69c72cdf78",
+      "detected_prices": [
+        "$1084",
+        "$1170",
+        "$1256",
+        "$13",
+        "$1356",
+        "$144",
+        "$1456",
+        "$1556",
+        "$16",
+        "$1656",
+        "$174",
+        "$1756",
+        "$18",
+        "$1856",
+        "$19",
+        "$1971",
+        "$2086",
+        "$2201",
+        "$228",
+        "$2316",
+        "$2559",
+        "$2687",
+        "$2815",
+        "$282",
+        "$29"
+      ]
+    },
+    "lemlist": {
+      "pricing_url": "https://www.lemlist.com/pricing",
+      "checked_at_utc": "2026-12-03T13:02:04Z",
+      "http_status": 200,
+      "check_state": "live_http_200",
+      "content_sha256": "f7686eeee5984e20",
+      "detected_prices": [
+        "$1",
+        "$109",
+        "$15",
+        "$16",
+        "$20",
+        "$21",
+        "$29",
+        "$55",
+        "$69",
+        "$87",
+        "$9",
+        "$900"
+      ]
+    },
+    "apollo": {
+      "pricing_url": "https://www.apollo.io/pricing",
+      "checked_at_utc": "2026-12-03T13:02:04Z",
+      "http_status": 200,
+      "check_state": "live_http_200",
+      "content_sha256": "8b5330adb3d20e78",
+      "detected_prices": [
+        "$1",
+        "$1.2",
+        "$15",
+        "$2",
+        "$4",
+        "$5"
+      ]
+    },
+    "woodpecker": {
+      "pricing_url": "https://woodpecker.co/pricing/",
+      "checked_at_utc": "2026-12-03T13:02:04Z",
+      "http_status": 200,
+      "check_state": "live_http_200",
+      "content_sha256": "dd558e18471255db",
+      "detected_prices": []
+    },
+    "hunter": {
+      "pricing_url": "https://hunter.io/pricing",
+      "checked_at_utc": "2026-12-03T13:02:04Z",
+      "http_status": 200,
+      "check_state": "live_http_200",
+      "content_sha256": "0503a03871987822",
+      "detected_prices": [
+        "$0",
+        "$1",
+        "$10",
+        "$104",
+        "$149",
+        "$2",
+        "$209",
+        "$299",
+        "$3",
+        "$34",
+        "$408",
+        "$49",
+        "$588",
+        "$6",
+        "$6.00",
+        "$7.50"
+      ]
+    },
+    "se-ranking": {
+      "pricing_url": "https://seranking.com/subscription.html",
+      "checked_at_utc": "2026-12-03T13:02:04Z",
+      "http_status": 200,
+      "check_state": "live_http_200",
+      "content_sha256": "30aa4cec3307d776",
+      "detected_prices": []
+    },
+    "activecampaign": {
+      "pricing_url": "https://www.activecampaign.com/pricing",
+      "checked_at_utc": "2026-12-03T13:02:04Z",
+      "http_status": 200,
+      "check_state": "live_http_200",
+      "content_sha256": "8ddc7897cb66a43b",
+      "detected_prices": []
+    }
+  }
+}
