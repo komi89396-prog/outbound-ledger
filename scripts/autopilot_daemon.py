@@ -99,13 +99,26 @@ def run_pipeline(mode: str, batch_size: int = 2, skip_price_watch: bool = False)
             encoding="utf-8",
         )
 
-    watch_res = {"checked_count": len(tools), "live_200_count": 0}
+    watch_res = {
+        "checked_count": len(tools),
+        "live_200_count": 0,
+        "static_rate_matched_count": 0,
+        "csr_dynamic_pricing_count": 0,
+    }
     if not skip_price_watch:
         watch_res = price_watcher.run_price_watch()
+    elif (BASE_DIR / "config" / "price_snapshots.json").exists():
+        snap = json.loads((BASE_DIR / "config" / "price_snapshots.json").read_text(encoding="utf-8"))
+        t_snaps = snap.get("tools", {}).values()
+        watch_res["live_200_count"] = sum(1 for v in t_snaps if v.get("http_status") == 200)
+        watch_res["static_rate_matched_count"] = sum(1 for v in t_snaps if v.get("check_state") == "live_200_rate_matched")
+        watch_res["csr_dynamic_pricing_count"] = sum(1 for v in t_snaps if v.get("check_state") == "live_200_csr_only")
 
     build_res = site_builder.build_site()
 
-    ping_urls = [f"{base_url}/"] + newly_published_urls if newly_published_urls else []
+    ping_urls = [f"{base_url}/", f"{base_url}/methodology/"] + [
+        f"{base_url}/compare/{x['slug']}/" for x in queue if x.get("status") == "published"
+    ]
     ping_res = indexnow_pinger.ping_indexnow(ping_urls)
 
     pending_count = sum(1 for x in queue if x.get("status") in ("pending", "ready_initial"))
@@ -147,6 +160,8 @@ def run_pipeline(mode: str, batch_size: int = 2, skip_price_watch: bool = False)
         "pending_keywords_in_queue": pending_count,
         "days_of_auto_drip_remaining": (pending_count + 1) // 2,
         "vendor_pricing_live_200": f"{watch_res['live_200_count']}/{watch_res['checked_count']}",
+        "vendor_static_rate_verified": f"{watch_res.get('static_rate_matched_count', 0)}/{watch_res['checked_count']}",
+        "vendor_csr_dynamic_pages": f"{watch_res.get('csr_dynamic_pricing_count', 0)}/{watch_res['checked_count']}",
         "configured_affiliate_links": f"{configured_affs}/{len(tools)}",
         "indexnow_ping": ping_res,
         "quality_gate": build_res["gate_status"],

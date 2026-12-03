@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-price_watcher.py — 官方公开定价页 HTTP 存活与价格指纹巡检器（0 LLM Token）
+price_watcher.py — 官方公开定价页 HTTP 存活与基准费率对账巡检器（0 LLM Token）
 职责：
 1. 轮询 config/affiliates.json 中各 SaaS 官方 pricing_url。
-2. 提取响应状态码、页面字节指纹与页面可见美元价格符号（如 $39, $47, $97），存入 SQLite 与快照文件。
-3. 严禁伪造验证状态：遇到 Cloudflare 403 或超时如实记录 http_status，绝不冒充 200。
+2. 提取响应状态码、页面字节指纹与页面可见美元价格符号，并与本地基准价对账：
+   - live_200_rate_matched: HTTP 200 且静态 HTML 中命中至少 1 个已知基准套餐价
+   - live_200_csr_only:     HTTP 200 但页面由客户端 JS 渲染，静态未提取到价格数字（需定期人工抽检）
+   - live_200_rate_drift:   HTTP 200 且提取到价格数字，但未命中已知基准价（疑似厂商改价告警）
 """
 
 from __future__ import annotations
@@ -18,7 +20,7 @@ import sqlite3
 import urllib.error
 import urllib.request
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Set
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 AFFILIATES_PATH = BASE_DIR / "config" / "affiliates.json"
@@ -46,7 +48,20 @@ def ensure_db(conn: sqlite3.Connection) -> None:
     conn.commit()
 
 
-def probe_pricing_url(url: str, timeout: int = 12) -> Dict[str, Any]:
+def expected_price_tokens(tool: Dict[str, Any]) -> Set[str]:
+    tokens: Set[str] = set()
+    for t in tool.get("tiers", []):
+        for key in ("monthly_usd", "annual_monthly_usd"):
+            val = float(t[key])
+            if val.is_integer():
+                tokens.add(f"${int(val)}")
+            else:
+                tokens.add(f"${val:.2f}")
+                tokens.add(f"${int(round(val))}")
+    return tokens
+
+
+def probe_pricing_url(url: str, expected_tokens: Set[str], timeout: int = 12) -> Dict[str, Any]:
     req = urllib.request.Request(
         url,
         headers={
@@ -61,12 +76,22 @@ def probe_pricing_url(url: str, timeout: int = 12) -> Dict[str, Any]:
             raw = resp.read(350_000)
             text = raw.decode("utf-8", errors="ignore")
             sha = hashlib.sha256(raw).hexdigest()[:16]
-            found = sorted(set(PRICE_REGEX.findall(text)))[:25]
+            found = sorted(set(PRICE_REGEX.findall(text)))[:30]
+            matched = sorted(set(found) & expected_tokens)
+            if status != 200:
+                state = f"http_{status}"
+            elif not found:
+                state = "live_200_csr_only"
+            elif matched:
+                state = "live_200_rate_matched"
+            else:
+                state = "live_200_rate_drift_check_needed"
             return {
                 "http_status": status,
-                "check_state": "live_http_200" if status == 200 else f"http_{status}",
+                "check_state": state,
                 "content_sha256": sha,
                 "detected_prices": found,
+                "matched_baseline_prices": matched,
             }
     except urllib.error.HTTPError as exc:
         return {
@@ -74,6 +99,7 @@ def probe_pricing_url(url: str, timeout: int = 12) -> Dict[str, Any]:
             "check_state": f"waf_or_http_{exc.code}",
             "content_sha256": "",
             "detected_prices": [],
+            "matched_baseline_prices": [],
         }
     except Exception as exc:
         return {
@@ -81,6 +107,7 @@ def probe_pricing_url(url: str, timeout: int = 12) -> Dict[str, Any]:
             "check_state": f"network_err:{type(exc).__name__}",
             "content_sha256": "",
             "detected_prices": [],
+            "matched_baseline_prices": [],
         }
 
 
@@ -101,11 +128,19 @@ def run_price_watch() -> Dict[str, Any]:
     ensure_db(conn)
 
     live_ok = 0
+    rate_matched = 0
+    csr_only = 0
     for slug, tool in tools.items():
         url = tool["pricing_url"]
-        res = probe_pricing_url(url)
+        exp = expected_price_tokens(tool)
+        res = probe_pricing_url(url, exp)
         if res["http_status"] == 200:
             live_ok += 1
+        if res["check_state"] == "live_200_rate_matched":
+            rate_matched += 1
+        elif res["check_state"] == "live_200_csr_only":
+            csr_only += 1
+
         snapshots["tools"][slug] = {
             "pricing_url": url,
             "checked_at_utc": now_iso,
@@ -139,6 +174,8 @@ def run_price_watch() -> Dict[str, Any]:
     return {
         "checked_count": len(tools),
         "live_200_count": live_ok,
+        "static_rate_matched_count": rate_matched,
+        "csr_dynamic_pricing_count": csr_only,
         "updated_at_utc": now_iso,
     }
 

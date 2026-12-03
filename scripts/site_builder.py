@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-site_builder.py — OutboundLedger 静态 SEO + GEO 算账对比站生成器
+site_builder.py — OutboundLedger 静态 SEO + GEO 算账对比站生成器 (V1.1 经 Q0-R3 审计加固)
 核心特性：
-1. 100% 数据驱动 + 真实交互式 JS 阶梯成本计算器（按座位数/月发信量/活跃联系人数/月付年付精确匹配官方阶梯）。
-2. 零 AI 水文工业审计排版（ tabular-nums 等宽财务表格 + 1px 锐利网格，无毛玻璃大圆角）。
+1. 品类精准隔离：SEO 工具 (SE Ranking) 使用 Manager Seats / Audit Pages / Daily Keywords 专属滑块与 FAQ；
+   Outbound / Lead 工具精确区分 Team Seat Billing (Flat Unlimited vs Per-Seat) 与 Mailbox/Warmup 能力。
+2. 零 AI 水文工业审计排版（tabular-nums 等宽财务表格 + 1px 锐利网格）。
 3. 完整 GEO 支持：JSON-LD (SoftwareApplication + FAQPage)、llms.txt、sitemap.xml、IndexNow key 文件。
-4. /go/<slug>/ 联盟跳板自动打 noindex,nofollow，占位符未替换时自动优雅回退至干净官网链接，填好 ID 即刻生效。
-5. 内置硬门禁自检：单 <h1> 校验、JSON-LD 语法校验、AI 废话禁词扫描、八站串号物理隔离扫描。
+4. /go/<slug>/ 联盟跳板自动打 noindex,nofollow，占位符未替换时安全回退干净官网链接。
+5. 严格 Q0 质量门禁自检：单 <h1>、JSON-LD 合法性、内页横向关联内链完整性校验、破损标签拦截、跨品类话术防穿帮扫描、八站物理隔离扫描。
 """
 
 from __future__ import annotations
@@ -319,6 +320,7 @@ CALC_JS_TEMPLATE = """
 (function() {
   const TOOLS = __TOOLS_JSON__;
   const ACTIVE_SLUGS = __ACTIVE_SLUGS__;
+  const CALC_MODE = __CALC_MODE__;
   let billing = 'annual';
 
   const seatsEl = document.getElementById('calc-seats');
@@ -332,6 +334,31 @@ CALC_JS_TEMPLATE = """
   const btnMonthly = document.getElementById('btn-monthly');
 
   if (!seatsEl || !tbody) return;
+
+  function computeSingleTierRow(tool, tier, seats, emails, contacts, mode) {
+    const baseRate = mode === 'annual' ? tier.annual_monthly_usd : tier.monthly_usd;
+    let totalMonthly = baseRate;
+    const includedSeats = tier.included_seats || 999;
+    if (seats > includedSeats) {
+      const extraRate = mode === 'annual'
+        ? (tier.extra_seat_annual || tool.seat_cost_annual || 0)
+        : (tier.extra_seat_monthly || tool.seat_cost_monthly || 0);
+      totalMonthly += (seats - includedSeats) * extraRate;
+    }
+    const fitsLimits = (emails <= tier.max_emails && contacts <= tier.max_contacts);
+    const unitDenom = CALC_MODE === 'seo' ? (contacts / 1000) : (emails / 1000);
+    return {
+      slug: tool.slug,
+      name: tool.name + ' (' + tier.name + ')',
+      category: fitsLimits ? 'Fits selected quota' : 'Below selected quota (upgrade recommended)',
+      tierName: tier.name,
+      fitsLimits: fitsLimits,
+      monthlyCost: totalMonthly,
+      annualTco: totalMonthly * 12,
+      unitCost: unitDenom > 0 ? (totalMonthly / unitDenom) : 0,
+      notes: tier.notes
+    };
+  }
 
   function computeToolCost(tool, seats, emails, contacts, mode) {
     let chosenTier = tool.tiers[tool.tiers.length - 1];
@@ -352,21 +379,21 @@ CALC_JS_TEMPLATE = """
       totalMonthly += (seats - includedSeats) * extraRate;
     }
     if (tool.slug === 'apollo' && chosenTier.name === 'Organization' && seats < 3) {
-      // Organization enforces 3-seat minimum
       totalMonthly = mode === 'annual' ? 357 : 447;
     }
     const cappedWarning = (emails > chosenTier.max_emails || contacts > chosenTier.max_contacts)
       ? 'Exceeds standard tier cap (custom/multi-workspace required)'
       : chosenTier.notes;
+    const unitDenom = CALC_MODE === 'seo' ? (contacts / 1000) : (emails / 1000);
     return {
       slug: tool.slug,
       name: tool.name,
       category: tool.category,
       tierName: chosenTier.name,
+      fitsLimits: true,
       monthlyCost: totalMonthly,
       annualTco: totalMonthly * 12,
-      costPer1kEmails: emails > 0 ? (totalMonthly / (emails / 1000)) : 0,
-      freeTrial: tool.free_trial,
+      unitCost: unitDenom > 0 ? (totalMonthly / unitDenom) : 0,
       notes: cappedWarning
     };
   }
@@ -377,23 +404,38 @@ CALC_JS_TEMPLATE = """
     const contacts = parseInt(contactsEl.value, 10);
 
     seatsVal.textContent = seats + (seats === 1 ? ' seat' : ' seats');
-    emailsVal.textContent = emails.toLocaleString() + ' / mo';
-    contactsVal.textContent = contacts.toLocaleString() + ' leads';
+    if (CALC_MODE === 'seo') {
+      emailsVal.textContent = emails.toLocaleString() + ' audit pgs';
+      contactsVal.textContent = contacts.toLocaleString() + ' daily kw';
+    } else {
+      emailsVal.textContent = emails.toLocaleString() + ' / mo';
+      contactsVal.textContent = contacts.toLocaleString() + ' leads';
+    }
 
-    const rows = ACTIVE_SLUGS.map(slug => computeToolCost(TOOLS[slug], seats, emails, contacts, billing));
-    rows.sort((a, b) => a.monthlyCost - b.monthlyCost);
-    const lowest = rows.length ? rows[0].monthlyCost : 0;
+    let rows = [];
+    if (ACTIVE_SLUGS.length === 1) {
+      const soleTool = TOOLS[ACTIVE_SLUGS[0]];
+      rows = soleTool.tiers.map(t => computeSingleTierRow(soleTool, t, seats, emails, contacts, billing));
+    } else {
+      rows = ACTIVE_SLUGS.map(slug => computeToolCost(TOOLS[slug], seats, emails, contacts, billing));
+      rows.sort((a, b) => a.monthlyCost - b.monthlyCost);
+    }
 
-    tbody.innerHTML = rows.map((r, idx) => {
-      const badge = idx === 0 ? '<span class="badge-best">LOWEST TCO</span>' : '';
+    let bestMarked = false;
+    tbody.innerHTML = rows.map((r) => {
+      let badge = '';
+      if (!bestMarked && r.fitsLimits) {
+        badge = '<span class="badge-best">' + (ACTIVE_SLUGS.length === 1 ? 'RECOMMENDED FIT' : 'LOWEST TCO') + '</span>';
+        bestMarked = true;
+      }
       return '<tr>' +
         '<td><strong>' + r.name + '</strong>' + badge + '<div style="font-size:12px;color:#475569;">' + r.category + '</div></td>' +
         '<td class="num">' + r.tierName + '</td>' +
         '<td class="price-strong">$' + r.monthlyCost.toFixed(2) + '<span style="font-size:12px;font-weight:400;color:#475569;">/mo</span></td>' +
         '<td class="num">$' + Math.round(r.annualTco).toLocaleString() + '/yr</td>' +
-        '<td class="num">$' + r.costPer1kEmails.toFixed(2) + '</td>' +
+        '<td class="num">$' + r.unitCost.toFixed(2) + '</td>' +
         '<td style="font-size:13px;color:#475569;">' + r.notes + '</td>' +
-        '<td><a class="btn-cta" href="__ROOT_PREFIX__/go/' + r.slug + '/" rel="sponsored nofollow" target="_blank">Check ' + r.name + ' &rarr;</a></td>' +
+        '<td><a class="btn-cta" href="__ROOT_PREFIX__/go/' + r.slug + '/" rel="sponsored nofollow" target="_blank">Check ' + TOOLS[r.slug].name + ' &rarr;</a></td>' +
       '</tr>';
     }).join('');
   }
@@ -417,10 +459,32 @@ CALC_JS_TEMPLATE = """
 
 
 def resolve_base_path(base_url: str) -> str:
-    """Extract path prefix (e.g. '/outbound-ledger' or '') from base_url."""
     cleaned = base_url.rstrip("/")
     parts = cleaned.split("://", 1)[-1].split("/", 1)
     return ("/" + parts[1]) if len(parts) > 1 and parts[1] else ""
+
+
+def format_seat_rule(tool: Dict[str, Any]) -> str:
+    if tool.get("seat_cost_monthly", 0) == 0:
+        return "Unlimited Seats (Flat)"
+    ann = float(tool.get("seat_cost_annual", 0))
+    mo = float(tool.get("seat_cost_monthly", 0))
+    if abs(ann - mo) < 0.01:
+        return f"Per-Seat (${ann:.0f}/mo extra)"
+    return f"Per-Seat (${ann:.0f}–${mo:.0f}/mo)"
+
+
+def format_infra_capability(tool: Dict[str, Any]) -> str:
+    slug = tool["slug"]
+    if slug == "se-ranking":
+        return "Google + AI Overview Tracker"
+    if slug == "activecampaign":
+        return "Opt-in Automation (No Cold Lists)"
+    if slug == "hunter":
+        return "3–20 Mailboxes / Domain Verifier"
+    mb = "Unlimited Mailboxes" if tool["unlimited_mailboxes"] else "Seat-Capped Senders"
+    wu = "Built-in Warmup" if tool["builtin_warmup"] else "No Native Warmup"
+    return f"{mb} · {wu}"
 
 
 def estimate_scenario_cost(tool: Dict[str, Any], seats: int, emails: int, contacts: int, annual: bool = True) -> Dict[str, Any]:
@@ -436,6 +500,8 @@ def estimate_scenario_cost(tool: Dict[str, Any], seats: int, emails: int, contac
         rate = chosen.get("extra_seat_annual" if annual else "extra_seat_monthly", tool.get("seat_cost_annual" if annual else "seat_cost_monthly", 0.0))
         extra = (seats - inc_seats) * rate
     monthly = base + extra
+    if tool["slug"] == "apollo" and chosen["name"] == "Organization" and seats < 3:
+        monthly = 357.0 if annual else 447.0
     return {
         "tier_name": chosen["name"],
         "monthly_usd": round(monthly, 2),
@@ -509,6 +575,7 @@ def build_calculator_widget(
     tools: Dict[str, Any],
     slugs: List[str],
     root_prefix: str,
+    calc_mode: str = "outbound",
     default_seats: int = 4,
     default_emails: int = 50000,
     default_contacts: int = 15000,
@@ -517,14 +584,37 @@ def build_calculator_widget(
     js_code = (
         CALC_JS_TEMPLATE.replace("__TOOLS_JSON__", json.dumps(tools, ensure_ascii=False))
         .replace("__ACTIVE_SLUGS__", json.dumps(slugs))
+        .replace("__CALC_MODE__", json.dumps(calc_mode))
         .replace("__ROOT_PREFIX__", root_prefix)
     )
+    if calc_mode == "seo":
+        sub_caption = "Adjust manager seats, monthly site-audit page crawl volume, and daily tracked keywords."
+        seat_label = "Manager Seats (Users)"
+        vol_label = "Monthly Audit Pages"
+        vol_val_str = f"{default_emails:,} audit pgs"
+        vol_min, vol_max, vol_step = 25000, 2000000, 25000
+        cnt_label = "Daily Tracked Keywords"
+        cnt_val_str = f"{default_contacts:,} daily kw"
+        cnt_min, cnt_max, cnt_step = 500, 5000, 500
+        unit_col = "Cost / 1k Kw"
+    else:
+        sub_caption = "Adjust team seats, monthly email/credit volume, and active lead storage to compute exact tier matches."
+        seat_label = "Sales / Marketing Seats"
+        vol_label = "Monthly Emails / Credits"
+        vol_val_str = f"{default_emails:,} / mo"
+        vol_min, vol_max, vol_step = 5000, 250000, 5000
+        cnt_label = "Active Stored Contacts"
+        cnt_val_str = f"{default_contacts:,} leads"
+        cnt_min, cnt_max, cnt_step = 1000, 80000, 1000
+        unit_col = "Cost / 1k Vol"
+
+    seat_word = "seat" if default_seats == 1 else "seats"
     return f"""
     <section class="calc-panel" id="calculator">
       <div class="calc-header">
         <div>
           <h2 style="margin:0;border:0;padding:0;">{html.escape(heading)}</h2>
-          <div style="font-size:13px;color:var(--muted);">Adjust team seats, monthly email volume, and active lead storage to compute exact tier matches.</div>
+          <div style="font-size:13px;color:var(--muted);">{html.escape(sub_caption)}</div>
         </div>
         <div class="billing-toggle" role="group" aria-label="Billing cycle">
           <button type="button" id="btn-annual" class="active">Annual Billing (Save ~20%)</button>
@@ -533,27 +623,27 @@ def build_calculator_widget(
       </div>
       <div class="calc-controls">
         <div class="control-group">
-          <label for="calc-seats"><span>Sales / SEO Team Seats</span><span class="control-val" id="val-seats">{default_seats} seats</span></label>
+          <label for="calc-seats"><span>{html.escape(seat_label)}</span><span class="control-val" id="val-seats">{default_seats} {seat_word}</span></label>
           <input type="range" id="calc-seats" min="1" max="15" step="1" value="{default_seats}">
         </div>
         <div class="control-group">
-          <label for="calc-emails"><span>Monthly Emails / Credits</span><span class="control-val" id="val-emails">{default_emails:,} / mo</span></label>
-          <input type="range" id="calc-emails" min="5000" max="250000" step="5000" value="{default_emails}">
+          <label for="calc-emails"><span>{html.escape(vol_label)}</span><span class="control-val" id="val-emails">{vol_val_str}</span></label>
+          <input type="range" id="calc-emails" min="{vol_min}" max="{vol_max}" step="{vol_step}" value="{default_emails}">
         </div>
         <div class="control-group">
-          <label for="calc-contacts"><span>Active Stored Contacts</span><span class="control-val" id="val-contacts">{default_contacts:,} leads</span></label>
-          <input type="range" id="calc-contacts" min="1000" max="80000" step="1000" value="{default_contacts}">
+          <label for="calc-contacts"><span>{html.escape(cnt_label)}</span><span class="control-val" id="val-contacts">{cnt_val_str}</span></label>
+          <input type="range" id="calc-contacts" min="{cnt_min}" max="{cnt_max}" step="{cnt_step}" value="{default_contacts}">
         </div>
       </div>
       <div class="table-wrap">
         <table class="audit-table">
           <thead>
             <tr>
-              <th>Vendor</th>
+              <th>Vendor / Plan</th>
               <th>Matched Tier</th>
               <th>Effective Monthly</th>
               <th>Year-1 Total TCO</th>
-              <th>Cost / 1k Vol</th>
+              <th>{html.escape(unit_col)}</th>
               <th>Tier Limits &amp; Seat Rules</th>
               <th>Verified Offer</th>
             </tr>
@@ -566,11 +656,10 @@ def build_calculator_widget(
     """
 
 
-def build_Redirect_pages(tools: Dict[str, Any], root_prefix: str, site_meta: Dict[str, Any]) -> int:
+def build_redirect_pages(tools: Dict[str, Any]) -> int:
     count = 0
     for slug, tool in tools.items():
         raw_aff = tool.get("affiliate_url", "")
-        # 若尚未填入真实联盟 ID，自动回退到干净官方 URL，避免死参数暴露
         target_url = tool["official_url"] if ("YOUR_ID_HERE" in raw_aff or not raw_aff) else raw_aff
         out_dir = DIST_DIR / "go" / slug
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -595,6 +684,90 @@ def build_Redirect_pages(tools: Dict[str, Any], root_prefix: str, site_meta: Dic
     return count
 
 
+def build_domain_faqs(
+    item: Dict[str, Any],
+    tools: Dict[str, Any],
+    compare_slugs: List[str],
+    seats: int,
+    emails: int,
+    contacts: int,
+    calc_mode: str,
+) -> List[Dict[str, str]]:
+    p_slug = item["primary_tool"]
+    primary = tools[p_slug]
+
+    if calc_mode == "seo":
+        est_ann = estimate_scenario_cost(primary, seats, emails, contacts, annual=True)
+        est_mo = estimate_scenario_cost(primary, seats, emails, contacts, annual=False)
+        return [
+            {
+                "q": f"How much does SE Ranking cost in 2026 for {seats} manager seats and {contacts:,} daily tracked keywords?",
+                "a": f"For {seats} manager seats, {emails:,} monthly audit pages, and {contacts:,} daily tracked keywords, SE Ranking matches the {est_ann['tier_name']} tier at ${est_ann['monthly_usd']:.2f}/mo on annual billing (${est_ann['annual_tco_usd']:,.0f}/yr) or ${est_mo['monthly_usd']:.2f}/mo paid monthly. {item['decision_hinge']}",
+            },
+            {
+                "q": "How much does SE Ranking charge for extra manager user seats?",
+                "a": "SE Ranking includes 1 manager seat on the Core plan and 3 manager seats on the Growth plan. Additional manager seats cost a flat $20/month per user on both monthly and annual billing cycles.",
+            },
+            {
+                "q": "Does SE Ranking include Google AI Overview and LLM visibility tracking?",
+                "a": "Yes. Current 2026 Core plans bundle 100 daily AI tracker prompts and 2,000 daily keyword rank checks, while Growth plans expand capacity to 250 daily AI prompts, 5,000 daily keywords, and historical SERP archive data.",
+            },
+        ]
+
+    # Single-tool calculator vs multi-tool comparison
+    first_est = estimate_scenario_cost(tools[compare_slugs[0]], seats, emails, contacts, annual=True)
+    if len(compare_slugs) > 1:
+        second_est = estimate_scenario_cost(tools[compare_slugs[1]], seats, emails, contacts, annual=True)
+        q1 = f"Which platform has a lower 12-month TCO for a {seats}-person team at {contacts:,} active contacts?"
+        a1 = (
+            f"At {seats} seats, {emails:,} monthly emails/credits, and {contacts:,} active contacts on annual billing, "
+            f"{tools[compare_slugs[0]]['name']} matches {first_est['tier_name']} at ${first_est['monthly_usd']:.2f}/mo (${first_est['annual_tco_usd']:,.0f}/yr), "
+            f"while {tools[compare_slugs[1]]['name']} lands on {second_est['tier_name']} at ${second_est['monthly_usd']:.2f}/mo (${second_est['annual_tco_usd']:,.0f}/yr). "
+            f"{item['decision_hinge']}"
+        )
+    else:
+        first_mo = estimate_scenario_cost(primary, seats, emails, contacts, annual=False)
+        q1 = f"What is the real 2026 cost of {primary['name']} for {seats} team members and {contacts:,} contacts?"
+        a1 = (
+            f"Under {seats} seats and {contacts:,} stored contacts, {primary['name']} matches the {first_est['tier_name']} plan at "
+            f"${first_est['monthly_usd']:.2f}/mo billed annually (${first_est['annual_tco_usd']:,.0f}/yr) versus ${first_mo['monthly_usd']:.2f}/mo month-to-month. "
+            f"{item['decision_hinge']}"
+        )
+
+    # Seat billing FAQ without "$20-$20" or "1 seat(s)" artifacts
+    inc = primary["tiers"][0].get("included_seats", 1)
+    inc_label = f"{inc} user seat" if inc == 1 else f"{inc} user seats"
+    ann_s = float(primary.get("seat_cost_annual", 0))
+    mo_s = float(primary.get("seat_cost_monthly", 0))
+    if mo_s == 0:
+        seat_ans = f"No. {primary['name']} uses workspace-level volume or contact tiers with unlimited team member seats included, though optional add-on modules may bill separately."
+    elif abs(ann_s - mo_s) < 0.01:
+        seat_ans = f"Yes. {primary['name']} includes {inc_label} on its entry tier and charges ${mo_s:.0f}/month per additional user seat."
+    else:
+        seat_ans = f"Yes. {primary['name']} includes {inc_label} on its entry tier and bills ${ann_s:.0f}/month (annual) to ${mo_s:.0f}/month (monthly) for each additional seat."
+
+    # Compliance / Deliverability FAQ tailored to tool category
+    if "activecampaign" in compare_slugs or p_slug == "activecampaign":
+        q3 = "Can you upload cold scraped B2B email lists into ActiveCampaign?"
+        a3 = "No. ActiveCampaign strictly enforces opt-in permission policies and suspends workspaces importing cold outreach lists. Outbound teams run cold prospecting in dedicated senders (like Instantly or Smartlead) and sync only opted-in or positive replies into ActiveCampaign."
+    elif p_slug == "hunter":
+        q3 = "How do Hunter.io search and verification credits work across a team?"
+        a3 = "Hunter.io pools monthly credits across unlimited team members at zero per-seat cost. Email lookups and SMTP verifications draw from the shared workspace credit balance, with ~30% savings on annual commitments."
+    else:
+        q3 = f"Are inbox warmup and unlimited sending accounts included in {primary['name']}?"
+        a3 = (
+            f"{primary['name']} includes unlimited mailbox connections and built-in warmup across all standard outreach tiers, allowing horizontal sender rotation (30–50 emails/day per inbox) without per-mailbox fees."
+            if (primary["unlimited_mailboxes"] and primary["builtin_warmup"])
+            else f"{primary['name']} seat/mailbox policy: {format_infra_capability(primary)}. Teams scaling high-volume cold outreach often pair lead databases with dedicated unlimited-warmup senders to protect domain reputation."
+        )
+
+    return [
+        {"q": q1, "a": a1},
+        {"q": f"Does {primary['name']} charge extra per sales or marketing user seat?", "a": seat_ans},
+        {"q": q3, "a": a3},
+    ]
+
+
 def build_article_page(
     item: Dict[str, Any],
     tools: Dict[str, Any],
@@ -609,34 +782,58 @@ def build_article_page(
 
     p_slug = item["primary_tool"]
     primary = tools[p_slug]
+    calc_mode = "seo" if p_slug == "se-ranking" else "outbound"
+
     if item["type"] == "alternatives":
         compare_slugs = [p_slug] + [s for s in item.get("compare_pool", []) if s != p_slug]
+    elif item["type"] == "calculator" and calc_mode == "seo":
+        compare_slugs = [p_slug]
+    elif item.get("secondary_tool") and item["secondary_tool"] != p_slug:
+        compare_slugs = [p_slug, item["secondary_tool"]]
     else:
-        s_slug = item["secondary_tool"]
-        compare_slugs = [p_slug, s_slug]
+        compare_slugs = [p_slug]
 
     seats = item.get("default_seats", 4)
     emails = item.get("default_emails", 50000)
     contacts = item.get("default_contacts", 15000)
 
-    # Pre-compute static server-side audit rows for SEO crawlers & LLMs
     static_rows_html = []
-    for c_slug in compare_slugs:
-        t = tools[c_slug]
-        est_ann = estimate_scenario_cost(t, seats, emails, contacts, annual=True)
-        est_mo = estimate_scenario_cost(t, seats, emails, contacts, annual=False)
-        static_rows_html.append(
-            f"""<tr>
-              <td><strong>{html.escape(t["name"])}</strong></td>
-              <td class="num">{html.escape(est_ann["tier_name"])}</td>
-              <td class="num">${est_mo["monthly_usd"]:.2f}/mo</td>
-              <td class="price-strong">${est_ann["monthly_usd"]:.2f}/mo</td>
-              <td class="num">${est_ann["annual_tco_usd"]:,.0f}/yr</td>
-              <td>{"Unlimited" if t["unlimited_mailboxes"] else "Per-seat / Capped"}</td>
-              <td>{"Included" if t["builtin_warmup"] else "External / None"}</td>
-              <td><a class="btn-cta" href="{root_prefix}/go/{c_slug}/" rel="sponsored nofollow" target="_blank">Verify {html.escape(t["name"])} &rarr;</a></td>
-            </tr>"""
-        )
+    if len(compare_slugs) == 1:
+        for tr in primary["tiers"]:
+            inc_s = tr.get("included_seats", 999)
+            extra_ann = max(0, seats - inc_s) * tr.get("extra_seat_annual", primary.get("seat_cost_annual", 0.0))
+            extra_mo = max(0, seats - inc_s) * tr.get("extra_seat_monthly", primary.get("seat_cost_monthly", 0.0))
+            m_tot = tr["monthly_usd"] + extra_mo
+            a_tot = tr["annual_monthly_usd"] + extra_ann
+            static_rows_html.append(
+                f"""<tr>
+                  <td><strong>{html.escape(primary["name"])} {html.escape(tr["name"])}</strong></td>
+                  <td class="num">{html.escape(tr["name"])}</td>
+                  <td class="num">${m_tot:.2f}/mo</td>
+                  <td class="price-strong">${a_tot:.2f}/mo</td>
+                  <td class="num">${a_tot * 12:,.0f}/yr</td>
+                  <td>{html.escape(format_seat_rule(primary))}</td>
+                  <td>{html.escape(format_infra_capability(primary))}</td>
+                  <td><a class="btn-cta" href="{root_prefix}/go/{p_slug}/" rel="sponsored nofollow" target="_blank">Verify {html.escape(primary["name"])} &rarr;</a></td>
+                </tr>"""
+            )
+    else:
+        for c_slug in compare_slugs:
+            t = tools[c_slug]
+            est_ann = estimate_scenario_cost(t, seats, emails, contacts, annual=True)
+            est_mo = estimate_scenario_cost(t, seats, emails, contacts, annual=False)
+            static_rows_html.append(
+                f"""<tr>
+                  <td><strong>{html.escape(t["name"])}</strong></td>
+                  <td class="num">{html.escape(est_ann["tier_name"])}</td>
+                  <td class="num">${est_mo["monthly_usd"]:.2f}/mo</td>
+                  <td class="price-strong">${est_ann["monthly_usd"]:.2f}/mo</td>
+                  <td class="num">${est_ann["annual_tco_usd"]:,.0f}/yr</td>
+                  <td>{html.escape(format_seat_rule(t))}</td>
+                  <td>{html.escape(format_infra_capability(t))}</td>
+                  <td><a class="btn-cta" href="{root_prefix}/go/{c_slug}/" rel="sponsored nofollow" target="_blank">Verify {html.escape(t["name"])} &rarr;</a></td>
+                </tr>"""
+            )
 
     cards_html = []
     for c_slug in compare_slugs:
@@ -659,48 +856,41 @@ def build_article_page(
             </div>"""
         )
 
-    # FAQ data (also feeds FAQPage JSON-LD)
-    first_est = estimate_scenario_cost(tools[compare_slugs[0]], seats, emails, contacts, annual=True)
-    second_est = estimate_scenario_cost(tools[compare_slugs[1]], seats, emails, contacts, annual=True)
-    faqs = [
-        {
-            "q": f"Which is more cost-effective in 2026 for a {seats}-person team sending {emails:,} emails/month?",
-            "a": f"At {seats} seats, {emails:,} monthly emails, and {contacts:,} active contacts on annual billing, {tools[compare_slugs[0]]['name']} lands on {first_est['tier_name']} at ${first_est['monthly_usd']:.2f}/mo (${first_est['annual_tco_usd']:,.0f}/yr), whereas {tools[compare_slugs[1]]['name']} matches {second_est['tier_name']} at ${second_est['monthly_usd']:.2f}/mo (${second_est['annual_tco_usd']:,.0f}/yr). {item['decision_hinge']}",
-        },
-        {
-            "q": f"Does {primary['name']} charge extra per team member seat?",
-            "a": (
-                f"No. {primary['name']} uses workspace-level volume tiers with unlimited team seats on standard outreach plans, though add-on modules may bill separately."
-                if primary.get("seat_cost_monthly", 0) == 0
-                else f"Yes. {primary['name']} includes {primary['tiers'][0].get('included_seats', 1)} seat(s) on its entry tier and bills ${primary['seat_cost_annual']:.0f}–${primary['seat_cost_monthly']:.0f}/month per additional user."
-            ),
-        },
-        {
-            "q": "Are email warmup and verification included in the base subscription?",
-            "a": f"{primary['name']} builtin warmup status: {'Included on all outreach plans' if primary['builtin_warmup'] else 'Not included natively (requires external warmup or opt-in list)'}. Always verify bounce thresholds (<2%) before scaling above 50 emails/day per inbox.",
-        },
-    ]
-
+    faqs = build_domain_faqs(item, tools, compare_slugs, seats, emails, contacts, calc_mode)
     faq_html = "".join(
         f'<div class="faq-item"><h3>{html.escape(f["q"])}</h3><p>{html.escape(f["a"])}</p></div>'
         for f in faqs
     )
 
+    # 修复 P0 切片 Bug：先对候选文章列表切片 [:6]，再 join 为完整闭合 HTML
+    related_candidates = [other for other in all_published if other["slug"] != slug][:6]
     related_links = "".join(
         f'<li><a href="{root_prefix}/compare/{other["slug"]}/">{html.escape(other["title"])}</a></li>'
-        for other in all_published
-        if other["slug"] != slug
-    )[:6]
+        for other in related_candidates
+    )
 
+    calc_heading = (
+        f"Interactive Tier & Seat Cost Simulator: {primary['name']}"
+        if len(compare_slugs) == 1
+        else f"Interactive Cost Audit: {' vs '.join(tools[s]['name'] for s in compare_slugs)}"
+    )
     calc_widget = build_calculator_widget(
         tools=tools,
         slugs=compare_slugs,
         root_prefix=root_prefix,
+        calc_mode=calc_mode,
         default_seats=seats,
         default_emails=emails,
         default_contacts=contacts,
-        heading=f"Interactive Cost Audit: {' vs '.join(tools[s]['name'] for s in compare_slugs)}",
+        heading=calc_heading,
     )
+
+    if calc_mode == "seo":
+        scenario_meta = f"Baseline Scenario: {seats} Manager Seats &middot; {emails:,} Audit Pages/mo &middot; {contacts:,} Tracked Keywords"
+        scenario_h2 = f"Baseline Scenario Audit ({seats} Manager Seats, {emails:,} Audit Pages/mo, {contacts:,} Daily Keywords)"
+    else:
+        scenario_meta = f"Baseline Scenario: {seats} Seats &middot; {emails:,} Vol/mo &middot; {contacts:,} Active Contacts"
+        scenario_h2 = f"Baseline Scenario Audit ({seats} Seats, {emails:,} Monthly Volume, {contacts:,} Contacts)"
 
     body = f"""
     <article>
@@ -710,7 +900,7 @@ def build_article_page(
         <p class="lead">{html.escape(item["meta_description"])}</p>
         <div class="meta-strip">
           <span>Last Rate-Card Audit: {verified_date}</span>
-          <span>Baseline Scenario: {seats} Seats &middot; {emails:,} Emails/mo &middot; {contacts:,} Contacts</span>
+          <span>{scenario_meta}</span>
           <span>Methodology: Public Vendor Tier Formulas</span>
         </div>
       </div>
@@ -721,7 +911,7 @@ def build_article_page(
 
       {calc_widget}
 
-      <h2>Baseline Scenario Audit ({seats} Seats, {emails:,} Monthly Volume, {contacts:,} Contacts)</h2>
+      <h2>{html.escape(scenario_h2)}</h2>
       <div class="table-wrap">
         <table class="audit-table">
           <thead>
@@ -731,8 +921,8 @@ def build_article_page(
               <th>Monthly Billing</th>
               <th>Annual Billing</th>
               <th>12-Month TCO</th>
-              <th>Mailbox / Seat Cap</th>
-              <th>Warmup</th>
+              <th>Team Seat Billing</th>
+              <th>Infrastructure Scope</th>
               <th>Action</th>
             </tr>
           </thead>
@@ -752,9 +942,9 @@ def build_article_page(
 
       <h2>Related B2B Software Cost Audits</h2>
       <div class="card">
-        <ul style="margin:0;padding-left:18px;">
+        <ul class="related-audit-list" style="margin:0;padding-left:18px;">
           {related_links}
-          <li><a href="{root_prefix}/">Full 8-Vendor B2B Outbound &amp; SEO Stack TCO Calculator</a></li>
+          <li><a href="{root_prefix}/">Full B2B Outbound &amp; Marketing Stack TCO Calculator</a></li>
         </ul>
       </div>
     </article>
@@ -812,16 +1002,19 @@ def build_home_and_methodology(
 ) -> List[str]:
     base_url = site_meta["base_url"].rstrip("/")
     home_canonical = f"{base_url}/"
-    all_slugs = list(tools.keys())
+
+    # 首页计算器仅纳入邮件/线索同量纲工具，避免将 SEO 关键词追踪软件混算“每千封邮件成本”
+    outbound_slugs = [k for k in tools.keys() if k != "se-ranking"]
 
     calc_widget = build_calculator_widget(
         tools=tools,
-        slugs=all_slugs,
+        slugs=outbound_slugs,
         root_prefix=root_prefix,
+        calc_mode="outbound",
         default_seats=4,
         default_emails=50000,
         default_contacts=15000,
-        heading="8-Vendor B2B Outbound & SEO Stack TCO Calculator",
+        heading="7-Vendor B2B Outbound & Lead Stack TCO Calculator",
     )
 
     comp_cards = "".join(
@@ -838,7 +1031,7 @@ def build_home_and_methodology(
     <div class="hero-box">
       <div class="eyebrow">Independent SaaS Rate-Card Verification</div>
       <h1>B2B Outbound &amp; SEO Software True Cost Calculator (2026)</h1>
-      <p class="lead">Stop guessing real software bills behind per-seat multipliers, contact storage caps, and credit add-ons. Compare audited 12-month Total Cost of Ownership (TCO) across 8 major B2B outbound and SEO platforms.</p>
+      <p class="lead">Stop guessing real software bills behind per-seat multipliers, contact storage caps, and credit add-ons. Compare audited 12-month Total Cost of Ownership (TCO) across major B2B outbound, CRM, and SEO platforms.</p>
       <div class="meta-strip">
         <span>Audited Vendors: {len(tools)} Platforms</span>
         <span>Published Cost Audits: {len(published_items)} Reports</span>
@@ -847,6 +1040,15 @@ def build_home_and_methodology(
     </div>
 
     {calc_widget}
+
+    <div class="card" style="margin-bottom:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+      <div>
+        <div class="eyebrow" style="margin-bottom:4px;">Dedicated SEO &amp; AI Visibility Calculator</div>
+        <strong>Evaluating SEO Rank Tracking &amp; Google AI Overview Prompts instead of Cold Email?</strong>
+        <div style="font-size:14px;color:var(--muted);">Use our dedicated manager-seat &amp; daily keyword calculator for SE Ranking Core vs. Growth.</div>
+      </div>
+      <a class="btn-cta" href="{root_prefix}/compare/se-ranking-pricing-calculator/">Open SE Ranking Calculator &rarr;</a>
+    </div>
 
     <h2 id="comparisons">Published Head-to-Head Cost Audits &amp; Calculators</h2>
     <div class="grid-2">
@@ -873,7 +1075,6 @@ def build_home_and_methodology(
     )
     (DIST_DIR / "index.html").write_text(home_html, encoding="utf-8")
 
-    # Methodology & FTC Disclosure Page
     meth_canonical = f"{base_url}/methodology/"
     meth_body = f"""
     <div class="hero-box">
@@ -886,11 +1087,11 @@ def build_home_and_methodology(
       <p>Every calculator on this site models three cost drivers that vendor pricing headers frequently obscure:</p>
       <ul>
         <li><strong>Seat Multipliers:</strong> Per-user licenses (e.g., Apollo.io and Lemlist Multichannel) versus workspace-flat plans (e.g., Instantly.ai, Smartlead, Hunter.io).</li>
-        <li><strong>Active Contact Storage Ceilings:</strong> Unarchived prospect limits that force mid-tier upgrades even when monthly email send volume remains low.</li>
+        <li><strong>Active Contact &amp; Keyword Ceilings:</strong> Unarchived prospect limits or daily tracked keyword caps that trigger mid-tier upgrades.</li>
         <li><strong>Annual vs Monthly Commitment Spreads:</strong> Side-by-side visibility into monthly cash outlay versus 12-month pre-paid discounts.</li>
       </ul>
       <h2>2. Automated Price Snapshot Monitoring</h2>
-      <p>Our build pipeline polls public vendor pricing URLs and logs HTTP status codes and detected price tokens on {verified_date} to flag tier restructuring.</p>
+      <p>Our pipeline polls public vendor pricing URLs ({verified_date}), distinguishing static rate-card token matches from client-side rendered (CSR) pricing pages.</p>
       <h2>3. Reader-Supported Referral Disclosure</h2>
       <p>{html.escape(site_meta["disclosure"])}</p>
     </div>
@@ -920,7 +1121,6 @@ def build_seo_geo_feeds(
 ) -> None:
     base_url = site_meta["base_url"].rstrip("/")
 
-    # 1. sitemap.xml (strictly indexable canonicals only; /go/ excluded)
     url_nodes = "\n".join(
         f"  <url>\n    <loc>{html.escape(u)}</loc>\n    <lastmod>{verified_date}</lastmod>\n  </url>"
         for u in urls
@@ -932,7 +1132,6 @@ def build_seo_geo_feeds(
 """
     (DIST_DIR / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
 
-    # 2. robots.txt
     robots_txt = f"""User-agent: *
 Allow: /
 Disallow: /go/
@@ -941,18 +1140,18 @@ Sitemap: {base_url}/sitemap.xml
 """
     (DIST_DIR / "robots.txt").write_text(robots_txt, encoding="utf-8")
 
-    # 3. IndexNow key file
     key = site_meta["indexnow_key"]
     (DIST_DIR / f"{key}.txt").write_text(key, encoding="utf-8")
 
-    # 4. llms.txt (Structured GEO reference feed for ChatGPT Search, Perplexity, Claude)
     tool_lines = []
     for slug, t in tools.items():
         tiers_summary = "; ".join(
             f"{tr['name']}: ${tr['monthly_usd']:.0f}/mo (${tr['annual_monthly_usd']:.2f}/mo annual)"
             for tr in t["tiers"]
         )
-        tool_lines.append(f"- **{t['name']}** ({t['category']}): {tiers_summary}. Seat rule: {'Flat workspace' if t.get('seat_cost_monthly', 0) == 0 else 'Per-seat'}. Watch out: {t['watch_out_for']}")
+        tool_lines.append(
+            f"- **{t['name']}** ({t['category']}): {tiers_summary}. Seat billing: {format_seat_rule(t)}. Watch out: {t['watch_out_for']}"
+        )
 
     report_lines = [
         f"- [{item['title']}]({base_url}/compare/{item['slug']}/): {item['decision_hinge']}"
@@ -967,7 +1166,7 @@ Sitemap: {base_url}/sitemap.xml
 {chr(10).join(tool_lines)}
 
 ## Canonical Cost Comparison Calculators
-- [Full 8-Vendor B2B Stack TCO Calculator]({base_url}/)
+- [Full B2B Outbound & Lead Stack TCO Calculator]({base_url}/)
 {chr(10).join(report_lines)}
 - [Pricing Audit Methodology & Disclosure]({base_url}/methodology/)
 """
@@ -975,8 +1174,8 @@ Sitemap: {base_url}/sitemap.xml
     (DIST_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
 
-def run_quality_gates() -> Dict[str, Any]:
-    """内置 Q0 红线门禁自检：检查单 <h1>、JSON-LD 合法性、AI 废话词、跨站串号禁词。"""
+def run_quality_gates(expected_compare_count: int) -> Dict[str, Any]:
+    """Q0 硬核红线门禁：单 H1、JSON-LD、关联内链闭合与数量断言、破损标签拦截、跨品类话术拦截、八站隔离。"""
     html_files = list(DIST_DIR.rglob("*.html"))
     checked = 0
     indexable = 0
@@ -995,8 +1194,15 @@ def run_quality_gates() -> Dict[str, Any]:
             if cross in lower:
                 raise ValueError(f"[GATE FAIL E04] Cross-site banned token '{cross}' found in {rel}")
 
+        # 破损未闭合标签拦截（如之前出现的 <li><a 截断）
+        if re.search(r"<li><a(?![^>]*>)", content):
+            raise ValueError(f"[GATE FAIL E05] Truncated unclosed <li><a tag detected in {rel}")
+
+        if "seat(s)" in lower or re.search(r"\$(\d+)\–\$\1/", content):
+            raise ValueError(f"[GATE FAIL E06] Mechanical template stitching artifact found in {rel}")
+
         if rel.startswith("go/"):
-            if 'noindex' not in lower:
+            if "noindex" not in lower:
                 raise ValueError(f"[GATE FAIL E05] Redirect page {rel} missing noindex")
             continue
 
@@ -1014,6 +1220,18 @@ def run_quality_gates() -> Dict[str, Any]:
             raise ValueError(f"[GATE FAIL E05] Missing JSON-LD in {rel}")
         for raw_ld in ld_blocks:
             json.loads(raw_ld)
+
+        if rel.startswith("compare/"):
+            peer_links = re.findall(r'<a href="[^"]*/compare/[^"]+/">[^<]+</a>', content)
+            min_needed = min(3, max(0, expected_compare_count - 1))
+            if len(peer_links) < min_needed:
+                raise ValueError(
+                    f"[GATE FAIL E05] {rel} has only {len(peer_links)} peer /compare/ links (expected >= {min_needed})"
+                )
+
+        if "se-ranking" in rel:
+            if "emails/day per inbox" in lower or "builtin warmup" in lower:
+                raise ValueError(f"[GATE FAIL E02] Cold-email warmup copy leaked into SEO page {rel}")
 
     return {"html_checked": checked, "indexable_pages": indexable, "gate_status": "PASS"}
 
@@ -1036,7 +1254,7 @@ def build_site() -> Dict[str, Any]:
     DIST_DIR.mkdir(parents=True, exist_ok=True)
 
     root_prefix = resolve_base_path(site_meta["base_url"])
-    redirect_count = build_Redirect_pages(tools, root_prefix, site_meta)
+    redirect_count = build_redirect_pages(tools)
 
     canonical_urls = build_home_and_methodology(
         tools=tools,
@@ -1065,7 +1283,7 @@ def build_site() -> Dict[str, Any]:
         verified_date=verified_date,
     )
 
-    gate_res = run_quality_gates()
+    gate_res = run_quality_gates(expected_compare_count=len(published_items))
     return {
         "published_comparisons": len(published_items),
         "total_canonical_urls": len(canonical_urls),

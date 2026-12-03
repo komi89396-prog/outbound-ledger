@@ -1,25 +1,21 @@
 {
-  "run_at_utc": "2026-12-03T13:02:04Z",
-  "mode": "init",
+  "run_at_utc": "2026-12-03T13:14:27Z",
+  "mode": "rebuild",
   "base_url": "https://komi89396-prog.github.io/outbound-ledger",
-  "newly_published_slugs": [
-    "instantly-vs-smartlead",
-    "instantly-vs-lemlist",
-    "apollo-vs-instantly",
-    "apollo-alternatives-small-teams",
-    "se-ranking-pricing-calculator",
-    "smartlead-vs-woodpecker"
-  ],
+  "newly_published_slugs": [],
   "published_comparisons": 6,
   "total_indexable_pages": 8,
-  "pending_keywords_in_queue": 12,
-  "days_of_auto_drip_remaining": 6,
+  "pending_keywords_in_queue": 24,
+  "days_of_auto_drip_remaining": 12,
   "vendor_pricing_live_200": "8/8",
+  "vendor_static_rate_verified": "4/8",
+  "vendor_csr_dynamic_pages": "3/8",
   "configured_affiliate_links": "0/8",
   "indexnow_ping": {
-    "status": "deferred_until_key_live",
+    "status": "accepted",
+    "http_code": 200,
     "key_location": "https://komi89396-prog.github.io/outbound-ledger/8f4b2c91e7d34a60b5c819203f7e6a14.txt",
-    "submitted_count": 0
+    "submitted_count": 8
   },
   "quality_gate": "PASS",
   "actual_commission_usd": 0.0

@@ -5,3 +5,4 @@ __pycache__/
 *.pyc
 .DS_Store
 OPERATIONS_CN.md
+reports/live_public_audit_evidence.json
