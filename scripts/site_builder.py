@@ -465,6 +465,8 @@ def resolve_base_path(base_url: str) -> str:
 
 
 def format_seat_rule(tool: Dict[str, Any]) -> str:
+    if tool["slug"] == "activecampaign":
+        return "Contact-Tiered (1–5 Seats)"
     if tool.get("seat_cost_monthly", 0) == 0:
         return "Unlimited Seats (Flat)"
     ann = float(tool.get("seat_cost_annual", 0))
