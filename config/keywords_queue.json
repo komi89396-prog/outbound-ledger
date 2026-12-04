@@ -112,7 +112,8 @@
     "default_emails": 90000,
     "default_contacts": 30000,
     "decision_hinge": "Whether your sequence requires automated LinkedIn invites/voice notes (Lemlist) or pure high-deliverability email rotation across unlimited seats (Smartlead).",
-    "status": "pending"
+    "status": "published",
+    "published_date": "2026-12-04"
   },
   {
     "id": "kw-008",
@@ -127,7 +128,8 @@
     "default_emails": 20000,
     "default_contacts": 8000,
     "decision_hinge": "Hunter.io never charges per user seat, making shared 10,000-credit pools ($149/mo) significantly cheaper than 5 individual Apollo seats ($325-$495/mo).",
-    "status": "pending"
+    "status": "published",
+    "published_date": "2026-12-04"
   },
   {
     "id": "kw-009",
