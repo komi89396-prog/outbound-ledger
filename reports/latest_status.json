@@ -1,15 +1,15 @@
 {
-  "run_at_utc": "2026-12-04T03:45:56Z",
+  "run_at_utc": "2026-12-05T03:13:25Z",
   "mode": "daily",
   "base_url": "https://komi89396-prog.github.io/outbound-ledger",
   "newly_published_slugs": [
-    "smartlead-vs-lemlist",
-    "hunter-vs-apollo"
+    "instantly-pricing-calculator",
+    "lemlist-alternatives-cold-email"
   ],
-  "published_comparisons": 8,
-  "total_indexable_pages": 10,
-  "pending_keywords_in_queue": 22,
-  "days_of_auto_drip_remaining": 11,
+  "published_comparisons": 10,
+  "total_indexable_pages": 12,
+  "pending_keywords_in_queue": 20,
+  "days_of_auto_drip_remaining": 10,
   "vendor_pricing_live_200": "8/8",
   "vendor_static_rate_verified": "4/8",
   "vendor_csr_dynamic_pages": "3/8",
@@ -18,7 +18,7 @@
     "status": "accepted",
     "http_code": 200,
     "key_location": "https://komi89396-prog.github.io/outbound-ledger/8f4b2c91e7d34a60b5c819203f7e6a14.txt",
-    "submitted_count": 10
+    "submitted_count": 12
   },
   "quality_gate": "PASS",
   "actual_commission_usd": 0.0

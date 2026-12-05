@@ -143,7 +143,8 @@
     "default_emails": 75000,
     "default_contacts": 18000,
     "decision_hinge": "The 1,000 active contact ceiling on Growth ($47/mo) forces almost all active outbound campaigns onto Hypergrowth ($97/mo or $77.60/mo billed annually).",
-    "status": "pending"
+    "status": "published",
+    "published_date": "2026-12-05"
   },
   {
     "id": "kw-010",
@@ -163,7 +164,8 @@
     "default_emails": 50000,
     "default_contacts": 20000,
     "decision_hinge": "Replacing 5 Lemlist seats with a workspace-flat tool saves $3,000+ per year if LinkedIn automation is handled manually.",
-    "status": "pending"
+    "status": "published",
+    "published_date": "2026-12-05"
   },
   {
     "id": "kw-011",
