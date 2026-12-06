@@ -1,15 +1,15 @@
 {
-  "run_at_utc": "2026-12-05T03:13:25Z",
+  "run_at_utc": "2026-12-06T03:02:36Z",
   "mode": "daily",
   "base_url": "https://komi89396-prog.github.io/outbound-ledger",
   "newly_published_slugs": [
-    "instantly-pricing-calculator",
-    "lemlist-alternatives-cold-email"
+    "instantly-vs-woodpecker",
+    "activecampaign-vs-instantly"
   ],
-  "published_comparisons": 10,
-  "total_indexable_pages": 12,
-  "pending_keywords_in_queue": 20,
-  "days_of_auto_drip_remaining": 10,
+  "published_comparisons": 12,
+  "total_indexable_pages": 14,
+  "pending_keywords_in_queue": 18,
+  "days_of_auto_drip_remaining": 9,
   "vendor_pricing_live_200": "8/8",
   "vendor_static_rate_verified": "4/8",
   "vendor_csr_dynamic_pages": "3/8",
@@ -18,7 +18,7 @@
     "status": "accepted",
     "http_code": 200,
     "key_location": "https://komi89396-prog.github.io/outbound-ledger/8f4b2c91e7d34a60b5c819203f7e6a14.txt",
-    "submitted_count": 12
+    "submitted_count": 14
   },
   "quality_gate": "PASS",
   "actual_commission_usd": 0.0

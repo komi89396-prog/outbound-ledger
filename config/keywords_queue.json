@@ -180,7 +180,8 @@
     "default_emails": 30000,
     "default_contacts": 8000,
     "decision_hinge": "Woodpecker is cheaper at 500–2,000 prospects/mo ($26/mo annual), while Instantly Hypergrowth ($77.60/mo annual) dominates above 5,000 prospects.",
-    "status": "pending"
+    "status": "published",
+    "published_date": "2026-12-06"
   },
   {
     "id": "kw-012",
@@ -195,7 +196,8 @@
     "default_emails": 25000,
     "default_contacts": 5000,
     "decision_hinge": "ActiveCampaign strictly bans cold outreach lists; smart teams run cold acquisition in Instantly ($97/mo) and sync only positive replies to ActiveCampaign Starter ($19/mo).",
-    "status": "pending"
+    "status": "published",
+    "published_date": "2026-12-06"
   },
   {
     "id": "kw-013",
