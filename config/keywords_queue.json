@@ -211,7 +211,8 @@
     "default_emails": 110000,
     "default_contacts": 35000,
     "decision_hinge": "Once active unarchived leads cross 30,000, upgrading from Pro ($94) to Unlimited Smart ($174) removes all contact storage ceilings.",
-    "status": "pending"
+    "status": "published",
+    "published_date": "2026-12-07"
   },
   {
     "id": "kw-014",
@@ -231,7 +232,8 @@
     "default_emails": 60000,
     "default_contacts": 20000,
     "decision_hinge": "Escaping contacted-prospect tier jumps when running large multi-domain B2B outreach.",
-    "status": "pending"
+    "status": "published",
+    "published_date": "2026-12-07"
   },
   {
     "id": "kw-015",
