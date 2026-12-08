@@ -247,7 +247,8 @@
     "default_emails": 40000,
     "default_contacts": 5000,
     "decision_hinge": "List hygiene directly controls your ActiveCampaign bill: pruning unengaged contacts before crossing 5,000 saves hundreds per quarter.",
-    "status": "pending"
+    "status": "published",
+    "published_date": "2026-12-08"
   },
   {
     "id": "kw-016",
@@ -262,7 +263,8 @@
     "default_emails": 30000,
     "default_contacts": 10000,
     "decision_hinge": "Apollo includes prospecting data inside the seat price, while Lemlist charges extra for enrichment credits but includes native lemwarm deliverability tools.",
-    "status": "pending"
+    "status": "published",
+    "published_date": "2026-12-08"
   },
   {
     "id": "kw-017",
