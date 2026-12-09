@@ -278,7 +278,8 @@
     "default_emails": 15000,
     "default_contacts": 8000,
     "decision_hinge": "Annual billing cuts Hunter Growth from $149/mo to $104/mo ($0.0104 per credit) with unlimited team seats.",
-    "status": "pending"
+    "status": "published",
+    "published_date": "2026-12-09"
   },
   {
     "id": "kw-018",
@@ -298,7 +299,8 @@
     "default_emails": 80000,
     "default_contacts": 30000,
     "decision_hinge": "Teams hitting Instantly Hypergrowth's 25,000 active contact ceiling often evaluate Smartlead Pro (30k) or Unlimited Smart ($174/mo) before jumping to Light Speed ($358/mo).",
-    "status": "pending"
+    "status": "published",
+    "published_date": "2026-12-09"
   },
   {
     "id": "kw-019",

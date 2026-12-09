@@ -1,15 +1,15 @@
 {
-  "run_at_utc": "2026-12-08T03:12:14Z",
+  "run_at_utc": "2026-12-09T14:52:53Z",
   "mode": "daily",
   "base_url": "https://komi89396-prog.github.io/outbound-ledger",
   "newly_published_slugs": [
-    "activecampaign-pricing-calculator",
-    "apollo-vs-lemlist"
+    "hunter-pricing-calculator",
+    "instantly-alternatives-2026"
   ],
-  "published_comparisons": 16,
-  "total_indexable_pages": 18,
-  "pending_keywords_in_queue": 14,
-  "days_of_auto_drip_remaining": 7,
+  "published_comparisons": 18,
+  "total_indexable_pages": 20,
+  "pending_keywords_in_queue": 12,
+  "days_of_auto_drip_remaining": 6,
   "vendor_pricing_live_200": "8/8",
   "vendor_static_rate_verified": "4/8",
   "vendor_csr_dynamic_pages": "3/8",
@@ -18,7 +18,7 @@
     "status": "accepted",
     "http_code": 200,
     "key_location": "https://komi89396-prog.github.io/outbound-ledger/8f4b2c91e7d34a60b5c819203f7e6a14.txt",
-    "submitted_count": 18
+    "submitted_count": 20
   },
   "quality_gate": "PASS",
   "actual_commission_usd": 0.0
