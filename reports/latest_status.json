@@ -1,15 +1,15 @@
 {
-  "run_at_utc": "2026-12-09T14:52:53Z",
+  "run_at_utc": "2026-12-10T16:52:06Z",
   "mode": "daily",
   "base_url": "https://komi89396-prog.github.io/outbound-ledger",
   "newly_published_slugs": [
-    "hunter-pricing-calculator",
-    "instantly-alternatives-2026"
+    "apollo-pricing-calculator",
+    "lemlist-pricing-calculator"
   ],
-  "published_comparisons": 18,
-  "total_indexable_pages": 20,
-  "pending_keywords_in_queue": 12,
-  "days_of_auto_drip_remaining": 6,
+  "published_comparisons": 20,
+  "total_indexable_pages": 22,
+  "pending_keywords_in_queue": 10,
+  "days_of_auto_drip_remaining": 5,
   "vendor_pricing_live_200": "8/8",
   "vendor_static_rate_verified": "4/8",
   "vendor_csr_dynamic_pages": "3/8",
@@ -18,7 +18,7 @@
     "status": "accepted",
     "http_code": 200,
     "key_location": "https://komi89396-prog.github.io/outbound-ledger/8f4b2c91e7d34a60b5c819203f7e6a14.txt",
-    "submitted_count": 20
+    "submitted_count": 22
   },
   "quality_gate": "PASS",
   "actual_commission_usd": 0.0

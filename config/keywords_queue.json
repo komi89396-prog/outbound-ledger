@@ -314,7 +314,8 @@
     "default_emails": 30000,
     "default_contacts": 15000,
     "decision_hinge": "Apollo Organization enforces a 3-seat annual minimum ($357/mo floor), while mobile phone lookups burn 8 credits each.",
-    "status": "pending"
+    "status": "published",
+    "published_date": "2026-12-10"
   },
   {
     "id": "kw-020",
@@ -328,7 +329,8 @@
     "default_emails": 40000,
     "default_contacts": 15000,
     "decision_hinge": "Adding LinkedIn automation upgrades every seat from $55/mo to $87/mo on annual billing—a $384/year jump per sales rep.",
-    "status": "pending"
+    "status": "published",
+    "published_date": "2026-12-10"
   },
   {
     "id": "kw-021",
