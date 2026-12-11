@@ -344,7 +344,8 @@
     "default_emails": 20000,
     "default_contacts": 5000,
     "decision_hinge": "Woodpecker charges by monthly contacted prospects rather than user seats, keeping small-list multi-rep teams cheap.",
-    "status": "pending"
+    "status": "published",
+    "published_date": "2026-12-11"
   },
   {
     "id": "kw-022",
@@ -364,7 +365,8 @@
     "default_emails": 70000,
     "default_contacts": 20000,
     "decision_hinge": "Instantly Hypergrowth ($77.60/mo annual) offers a cleaner native Unibox UI when under 25,000 active contacts.",
-    "status": "pending"
+    "status": "published",
+    "published_date": "2026-12-11"
   },
   {
     "id": "kw-023",
