@@ -381,7 +381,8 @@
     "default_emails": 25000,
     "default_contacts": 8000,
     "decision_hinge": "Hunter excels at finding and SMTP-verifying corporate domain emails, whereas Instantly is built for high-volume multi-inbox sending.",
-    "status": "pending"
+    "status": "published",
+    "published_date": "2026-12-12"
   },
   {
     "id": "kw-024",
@@ -396,7 +397,8 @@
     "default_emails": 15000,
     "default_contacts": 4000,
     "decision_hinge": "Both platforms include unlimited team member seats; Hunter sells lead discovery credits while Woodpecker sells sequence sending slots.",
-    "status": "pending"
+    "status": "published",
+    "published_date": "2026-12-12"
   },
   {
     "id": "kw-025",
