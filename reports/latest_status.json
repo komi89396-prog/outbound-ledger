@@ -1,15 +1,15 @@
 {
-  "run_at_utc": "2026-12-12T16:54:43Z",
+  "run_at_utc": "2026-12-13T15:59:08Z",
   "mode": "daily",
   "base_url": "https://komi89396-prog.github.io/outbound-ledger",
   "newly_published_slugs": [
-    "hunter-vs-instantly",
-    "hunter-vs-woodpecker"
+    "apollo-vs-smartlead",
+    "apollo-vs-woodpecker"
   ],
-  "published_comparisons": 24,
-  "total_indexable_pages": 26,
-  "pending_keywords_in_queue": 6,
-  "days_of_auto_drip_remaining": 3,
+  "published_comparisons": 26,
+  "total_indexable_pages": 28,
+  "pending_keywords_in_queue": 4,
+  "days_of_auto_drip_remaining": 2,
   "vendor_pricing_live_200": "8/8",
   "vendor_static_rate_verified": "4/8",
   "vendor_csr_dynamic_pages": "3/8",
@@ -18,7 +18,7 @@
     "status": "accepted",
     "http_code": 200,
     "key_location": "https://komi89396-prog.github.io/outbound-ledger/8f4b2c91e7d34a60b5c819203f7e6a14.txt",
-    "submitted_count": 26
+    "submitted_count": 28
   },
   "quality_gate": "PASS",
   "actual_commission_usd": 0.0

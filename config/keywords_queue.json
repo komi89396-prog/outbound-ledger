@@ -413,7 +413,8 @@
     "default_emails": 80000,
     "default_contacts": 25000,
     "decision_hinge": "A 5-rep team saves over $2,500/year pairing 1 Apollo data seat with Smartlead Pro ($78/mo annual) instead of 5 Apollo Pro seats.",
-    "status": "pending"
+    "status": "published",
+    "published_date": "2026-12-13"
   },
   {
     "id": "kw-026",
@@ -428,7 +429,8 @@
     "default_emails": 25000,
     "default_contacts": 6000,
     "decision_hinge": "Woodpecker includes unlimited seats and automated Bouncer catch-all checks, protecting primary domains better than raw database senders.",
-    "status": "pending"
+    "status": "published",
+    "published_date": "2026-12-13"
   },
   {
     "id": "kw-027",
