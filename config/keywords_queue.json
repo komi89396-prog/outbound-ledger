@@ -450,7 +450,8 @@
     "default_emails": 30000,
     "default_contacts": 10000,
     "decision_hinge": "ActiveCampaign terminates accounts for cold outreach; use dedicated outbound infrastructure first and push only warm deals to CRM.",
-    "status": "pending"
+    "status": "published",
+    "published_date": "2026-12-14"
   },
   {
     "id": "kw-028",
@@ -470,7 +471,8 @@
     "default_emails": 25000,
     "default_contacts": 8000,
     "decision_hinge": "When you need job-title and firmographic filters rather than domain-only lookups, Apollo Basic ($49/mo annual) complements or replaces Hunter.",
-    "status": "pending"
+    "status": "published",
+    "published_date": "2026-12-14"
   },
   {
     "id": "kw-029",
