@@ -487,7 +487,8 @@
     "default_emails": 30000,
     "default_contacts": 8000,
     "decision_hinge": "For 4 reps needing only 1 LinkedIn automation account, Woodpecker + 1 LinkedIn slot ($91/mo annual) beats 4 Lemlist Multichannel seats ($348/mo annual).",
-    "status": "pending"
+    "status": "published",
+    "published_date": "2026-12-15"
   },
   {
     "id": "kw-030",
@@ -502,6 +503,7 @@
     "default_emails": 35000,
     "default_contacts": 5000,
     "decision_hinge": "Apollo acquires net-new B2B leads via outbound; ActiveCampaign converts opted-in inbound leads via behavioral email branches.",
-    "status": "pending"
+    "status": "published",
+    "published_date": "2026-12-15"
   }
 ]

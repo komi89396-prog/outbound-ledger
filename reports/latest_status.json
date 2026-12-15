@@ -1,15 +1,15 @@
 {
-  "run_at_utc": "2026-12-14T17:26:56Z",
+  "run_at_utc": "2026-12-15T21:41:53Z",
   "mode": "daily",
   "base_url": "https://komi89396-prog.github.io/outbound-ledger",
   "newly_published_slugs": [
-    "activecampaign-alternatives-b2b",
-    "hunter-alternatives-b2b-data"
+    "lemlist-vs-woodpecker",
+    "activecampaign-vs-apollo"
   ],
-  "published_comparisons": 28,
-  "total_indexable_pages": 30,
-  "pending_keywords_in_queue": 2,
-  "days_of_auto_drip_remaining": 1,
+  "published_comparisons": 30,
+  "total_indexable_pages": 32,
+  "pending_keywords_in_queue": 0,
+  "days_of_auto_drip_remaining": 0,
   "vendor_pricing_live_200": "8/8",
   "vendor_static_rate_verified": "4/8",
   "vendor_csr_dynamic_pages": "3/8",
@@ -18,7 +18,7 @@
     "status": "accepted",
     "http_code": 200,
     "key_location": "https://komi89396-prog.github.io/outbound-ledger/8f4b2c91e7d34a60b5c819203f7e6a14.txt",
-    "submitted_count": 30
+    "submitted_count": 32
   },
   "quality_gate": "PASS",
   "actual_commission_usd": 0.0
