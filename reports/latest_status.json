@@ -1,11 +1,8 @@
 {
-  "run_at_utc": "2026-12-15T21:41:53Z",
+  "run_at_utc": "2026-12-16T13:28:35Z",
   "mode": "daily",
   "base_url": "https://komi89396-prog.github.io/outbound-ledger",
-  "newly_published_slugs": [
-    "lemlist-vs-woodpecker",
-    "activecampaign-vs-apollo"
-  ],
+  "newly_published_slugs": [],
   "published_comparisons": 30,
   "total_indexable_pages": 32,
   "pending_keywords_in_queue": 0,
