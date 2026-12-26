@@ -1,13 +1,13 @@
 {
-  "updated_at_utc": "2026-12-25T09:00:29Z",
-  "updated_date": "2026-12-25",
+  "updated_at_utc": "2026-12-26T08:39:40Z",
+  "updated_date": "2026-12-26",
   "tools": {
     "instantly": {
       "pricing_url": "https://instantly.ai/pricing",
-      "checked_at_utc": "2026-12-25T09:00:29Z",
+      "checked_at_utc": "2026-12-26T08:39:40Z",
       "http_status": 200,
       "check_state": "live_200_rate_matched",
-      "content_sha256": "b0e78320a028a502",
+      "content_sha256": "4d644ab060ebfedc",
       "detected_prices": [
         "$1.2",
         "$107",
@@ -35,10 +35,10 @@
     },
     "smartlead": {
       "pricing_url": "https://www.smartlead.ai/pricing",
-      "checked_at_utc": "2026-12-25T09:00:29Z",
+      "checked_at_utc": "2026-12-26T08:39:40Z",
       "http_status": 200,
       "check_state": "live_200_rate_matched",
-      "content_sha256": "2e2410d4344b4c12",
+      "content_sha256": "035b183c993b7137",
       "detected_prices": [
         "$1084",
         "$1170",
@@ -80,7 +80,7 @@
     },
     "lemlist": {
       "pricing_url": "https://www.lemlist.com/pricing",
-      "checked_at_utc": "2026-12-25T09:00:29Z",
+      "checked_at_utc": "2026-12-26T08:39:40Z",
       "http_status": 200,
       "check_state": "live_200_rate_matched",
       "content_sha256": "a8dab203976d5cc8",
@@ -107,7 +107,7 @@
     },
     "apollo": {
       "pricing_url": "https://www.apollo.io/pricing",
-      "checked_at_utc": "2026-12-25T09:00:29Z",
+      "checked_at_utc": "2026-12-26T08:39:40Z",
       "http_status": 200,
       "check_state": "live_200_rate_drift_check_needed",
       "content_sha256": "a70172c576739fc7",
@@ -121,19 +121,19 @@
     },
     "woodpecker": {
       "pricing_url": "https://woodpecker.co/pricing/",
-      "checked_at_utc": "2026-12-25T09:00:29Z",
+      "checked_at_utc": "2026-12-26T08:39:40Z",
       "http_status": 200,
       "check_state": "live_200_csr_only",
-      "content_sha256": "b273d921764bad4c",
+      "content_sha256": "eae2f5825544723e",
       "detected_prices": [],
       "matched_baseline_prices": []
     },
     "hunter": {
       "pricing_url": "https://hunter.io/pricing",
-      "checked_at_utc": "2026-12-25T09:00:29Z",
+      "checked_at_utc": "2026-12-26T08:39:40Z",
       "http_status": 200,
       "check_state": "live_200_rate_matched",
-      "content_sha256": "f19b07fb84741016",
+      "content_sha256": "0e0849148958481d",
       "detected_prices": [
         "$0",
         "$1",
@@ -163,19 +163,19 @@
     },
     "se-ranking": {
       "pricing_url": "https://seranking.com/subscription.html",
-      "checked_at_utc": "2026-12-25T09:00:29Z",
+      "checked_at_utc": "2026-12-26T08:39:40Z",
       "http_status": 200,
       "check_state": "live_200_csr_only",
-      "content_sha256": "2208b411818ce752",
+      "content_sha256": "58faccf606ef8c87",
       "detected_prices": [],
       "matched_baseline_prices": []
     },
     "activecampaign": {
       "pricing_url": "https://www.activecampaign.com/pricing",
-      "checked_at_utc": "2026-12-25T09:00:29Z",
+      "checked_at_utc": "2026-12-26T08:39:40Z",
       "http_status": 200,
       "check_state": "live_200_csr_only",
-      "content_sha256": "1d1d8548620e6213",
+      "content_sha256": "783e6a155cbb19f2",
       "detected_prices": [],
       "matched_baseline_prices": []
     }
